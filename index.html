@@ -29,10 +29,10 @@
     font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:10px}
   h2{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
   .muted{color:var(--muted);font-size:14px}
-  .slides{display:grid;gap:14px}
-  .slide{background:#15141A;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .slides{display:grid;gap:16px;max-width:440px;margin:0 auto}
+  .slide{background:#15141A;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px rgba(60,35,15,.16)}
   .slide img{display:block;width:100%;height:auto}
-  .slide .cap{font-size:12px;color:var(--muted);padding:8px 12px;letter-spacing:.04em;text-transform:uppercase;background:#fff}
+  .slide .cap{font-size:12px;color:var(--muted);padding:8px 12px;letter-spacing:.04em;text-transform:uppercase;background:#fff;text-align:center}
 
   /* опрос */
   .poll{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
@@ -51,18 +51,10 @@
     border:0;border-radius:10px;padding:11px;font-size:15px}
 
   /* клип */
-  .clipwrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
-  .clip{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:18px;color:#fff;position:relative;overflow:hidden;
-    background:radial-gradient(600px 500px at 80% 0%, rgba(108,139,255,.45), transparent 60%),
-      linear-gradient(160deg,#1B1A22 0%,#23222B 46%,#2E3552 100%);
-    padding:18px;display:flex;flex-direction:column;justify-content:space-between}
-  .clip .cb{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C9D3FF;font-weight:700}
-  .clip h3{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:10px 0 6px}
-  .clip p{font-size:14px;color:#D6D8E4;margin:0}
-  .play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid #fff;
-    display:flex;align-items:center;justify-content:center;font-size:24px;margin:24px auto}
-  .clip .cf{display:flex;justify-content:space-between;font-size:11px;color:#B9C0D4;letter-spacing:.08em;text-transform:uppercase}
-  .clip-side{flex:1;min-width:220px}
+  .clipwrap{display:grid;gap:14px}
+  .clipfig{margin:0;max-width:340px}
+  .clipfig img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 44px rgba(60,35,15,.24)}
+  .clipfig figcaption{font-size:12px;color:var(--muted);padding:8px 2px 0;letter-spacing:.04em;text-transform:uppercase}
   .clip-side li{margin-bottom:8px}
 
   ul.clean{margin:0;padding-left:0;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -126,9 +118,9 @@ const DATA = {
   cena: "25 000 ₽ за месяц",
   srok: "Старт в течение двух дней",
   slides: [
-    { src: "assets/slides/01.png", cap: "Слайд 1 · обложка" },
-    { src: "assets/slides/02.png", cap: "Слайд 2 · мифы 1–2" },
-    { src: "assets/slides/03.png", cap: "Слайд 3 · миф 3 и действие" }
+    { src: "assets/media/01.png", cap: "Слайд 1 · обложка" },
+    { src: "assets/media/02.png", cap: "Слайд 2 · мифы 1–2" },
+    { src: "assets/media/03.png", cap: "Слайд 3 · миф 3 и действие" }
   ],
   poll: {
     q: "Что важнее: кэшбэк или низкий процент?",
@@ -137,6 +129,7 @@ const DATA = {
     votes: "1 248", days: "3 дня"
   },
   clip: {
+    img: "assets/clip/01.png",
     title: "Как это работает за 30 секунд",
     sub: "Без терминов. По шагам.",
     dur: "0:30"
@@ -181,10 +174,7 @@ $('poll').innerHTML =
 
 const c = DATA.clip || {};
 $('clipwrap').innerHTML =
-  '<div class="clip"><div class="cb">Клип · ' + esc(c.dur || '') + '</div>' +
-  '<div><h3>' + esc(c.title || '') + '</h3><p>' + esc(c.sub || '') + '</p></div>' +
-  '<div class="play">▶</div>' +
-  '<div class="cf"><span>9:16</span><span>0:30</span></div></div>' +
+  (c.img ? '<figure class="clipfig"><img src="' + esc(c.img) + '" alt="Обложка клипа"><figcaption>Клип · ' + esc(c.dur || '') + ' · 9:16</figcaption></figure>' : '') +
   '<div class="clip-side"><p class="muted" style="margin:0 0 8px">Что будет в ролике:</p><ul class="clean">' +
   '<li>Кадр 1 – вопрос, который все задают.</li>' +
   '<li>Кадр 2 – три шага на экране.</li>' +
