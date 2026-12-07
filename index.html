@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо для заказчика</title>
+<style>
+  :root{
+    --blue:#567FE8; --ink:#2B292E; --muted:#6B6B72; --line:#E6E7EE; --bg:#F5F6FA; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+  header{background:linear-gradient(135deg,#2B292E 0%,#3C3A46 60%,#36406B 100%);color:#fff;padding:22px 0 20px}
+  header .wrap{padding-bottom:0}
+  .who{display:flex;align-items:center;gap:12px}
+  .ava{width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;
+    overflow:hidden;flex:0 0 52px;border:2px solid rgba(255,255,255,.35)}
+  .ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .who b{display:block;font-size:17px;line-height:1.2}
+  .who span{display:block;font-size:13px;color:#C9CEDA;margin-top:2px}
+  h1{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:18px 0 8px}
+  .lead{margin:0;color:#D6D8E4;font-size:15px}
+  .badge{display:inline-block;background:rgba(86,127,232,.18);color:#BFCDF7;border:1px solid rgba(86,127,232,.5);
+    font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:10px}
+  h2{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+  .card b{display:block;margin-bottom:2px}
+  .muted{color:var(--muted);font-size:14px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#FAFBFE;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  tr:last-child td{border-bottom:0}
+  .idei{display:grid;gap:10px}
+  .idea{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  .idea b{display:block;margin-bottom:3px}
+  .slides{display:grid;gap:14px}
+  .slide{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .slide img{display:block;width:100%;height:auto}
+  .slide .cap{font-size:12px;color:var(--muted);padding:8px 12px;letter-spacing:.04em;text-transform:uppercase}
+  ul.clean{margin:0;padding-left:0;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  ul.clean li{padding:12px 14px;border-bottom:1px solid var(--line)}
+  ul.clean li:last-child{border-bottom:0}
+  .cta{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;
+    font-weight:700;padding:16px;border-radius:14px;margin-top:18px;font-size:17px}
+  .cta:active{opacity:.85}
+  .note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+  footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+  @media (min-width:520px){
+    h1{font-size:30px}
+    .slides{grid-template-columns:repeat(3,1fr)}
+    .slide .cap{text-align:center}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="who">
+      <div class="ava" id="ava">?</div>
+      <div>
+        <b id="nick">@…</b>
+        <span id="zakaz">Заказ №…</span>
+      </div>
+    </div>
+    <span class="badge">Демо под ваш проект</span>
+    <h1>Посмотрите, как можно вести контент</h1>
+    <p class="lead" id="lead"></p>
+  </div>
+</header>
+
+<div class="wrap">
+  <h2>План на неделю</h2>
+  <table id="plan"></table>
+
+  <h2>Три идеи</h2>
+  <div class="idei" id="idei"></div>
+
+  <div id="slides-wrap">
+    <h2>Как будут выглядеть карточки</h2>
+    <div class="slides" id="slides"></div>
+  </div>
+
+  <h2>Что предлагаю на месяц</h2>
+  <ul class="clean" id="mesyac"></ul>
+
+  <a class="cta" id="cta" href="#" target="_blank" rel="noopener">Написать в Kwork</a>
+  <p class="note" id="note"></p>
+
+  <footer>Это демо-материал под ваш заказ. Факты о бизнесе не выдуманы, цифры не обещаны.</footer>
+</div>
+
+<script>
+/* ===== ДАННЫЕ: ЗАМЕНИ ЭТОТ БЛОК ЦЕЛИКОМ НА СВОИ ===== */
+const DATA = {
+  nick: "starboyx",
+  nomer: "3277224",
+  nisha: "финтех",
+  url: "https://kwork.ru/projects/3277224/view",
+  avatar: "",
+  lead: "Мини-план на неделю и три идеи постов под ваш проект. Это черновик: покажу подход, а дальше подстрою под ваш стиль и задачи.",
+  cena: "25 000 ₽ за месяц",
+  srok: "Старт в течение двух дней",
+  plan: [
+    { d: "Пн", t: "«3 мифа о продукте»", f: "Карточка, 3 слайда" },
+    { d: "Ср", t: "«Что важнее: кэшбэк или низкий процент?»", f: "Опрос" },
+    { d: "Чт", t: "«Как это работает за 30 секунд»", f: "Клип" },
+    { d: "Сб", t: "«История клиента» – после согласования", f: "Пост" },
+    { d: "Вс", t: "«5 материалов о финансах»", f: "Подборка" }
+  ],
+  idei: [
+    { t: "Разбор мифа недели", x: "Один миф о финансах и спокойный разбор простыми словами." },
+    { t: "«Финансовый детектор»", x: "Серия карточек-чек-листов: где теряешь деньги и какие привычки съедают бюджет." },
+    { t: "Вопрос из комментариев", x: "Берём реальный вопрос подписчика и отвечаем постом." }
+  ],
+  mesyac: [
+    "Контент-план на 4 недели: рубрики, темы, форматы.",
+    "Три рубрики: польза, разбор мифов, вовлечение.",
+    "Одна механика вовлечения – опрос или квиз.",
+    "Адаптация под ваши площадки.",
+    "Метрики: что считаем и как проверяем, без обещаний охватов."
+  ],
+  slides: [
+    { src: "assets/slides/01.png", cap: "Обложка" },
+    { src: "assets/slides/02.png", cap: "План" },
+    { src: "assets/slides/03.png", cap: "Идеи" }
+  ],
+  note: "Это демо, не опубликовано. Цена и срок – предложение, не счёт."
+};
+/* ===== КОНЕЦ БЛОКА ===== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+$('nick').textContent = '@' + (DATA.nick || '');
+$('zakaz').textContent = 'Заказ №' + (DATA.nomer || '');
+$('lead').textContent = DATA.lead || '';
+
+if (DATA.avatar) {
+  $('ava').innerHTML = '<img src="' + esc(DATA.avatar) + '" alt="">';
+} else {
+  $('ava').textContent = (DATA.nick || '?').slice(0, 1).toUpperCase();
+}
+
+$('plan').innerHTML = '<tr><th>День</th><th>Тема</th><th>Формат</th></tr>' +
+  DATA.plan.map(p => '<tr><td><b>' + esc(p.d) + '</b></td><td>' + esc(p.t) + '</td><td class="muted">' + esc(p.f) + '</td></tr>').join('');
+
+$('idei').innerHTML = DATA.idei.map(i => '<div class="idea"><b>' + esc(i.t) + '</b><span class="muted">' + esc(i.x) + '</span></div>').join('');
+
+if (DATA.slides && DATA.slides.length) {
+  $('slides').innerHTML = DATA.slides.map(s =>
+    '<figure class="slide"><img src="' + esc(s.src) + '" alt="Карточка: ' + esc(s.cap) + '"><div class="cap">' + esc(s.cap) + '</div></figure>'
+  ).join('');
+} else {
+  $('slides-wrap').style.display = 'none';
+}
+
+$('mesyac').innerHTML = DATA.mesyac.map(m => '<li>' + esc(m) + '</li>').join('');
+$('cta').href = DATA.url || '#';
+$('note').textContent = [DATA.cena, DATA.srok, DATA.note].filter(Boolean).join(' · ');
+</script>
+</body>
+</html>
