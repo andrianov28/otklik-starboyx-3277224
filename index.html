@@ -14,7 +14,7 @@
     font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
     -webkit-text-size-adjust:100%}
   .wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
-  header{background:linear-gradient(135deg,#2B292E 0%,#3C3A46 60%,#36406B 100%);color:#fff;padding:22px 0 20px}
+  header{background:linear-gradient(135deg,#1B1A22 0%,#23222B 50%,#2E3552 100%);color:#fff;padding:22px 0 24px}
   header .wrap{padding-bottom:0}
   .who{display:flex;align-items:center;gap:12px}
   .ava{width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;
@@ -23,35 +23,57 @@
   .ava img{width:100%;height:100%;object-fit:cover;display:block}
   .who b{display:block;font-size:17px;line-height:1.2}
   .who span{display:block;font-size:13px;color:#C9CEDA;margin-top:2px}
-  h1{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:18px 0 8px}
+  h1{font-size:27px;line-height:1.15;letter-spacing:-.01em;margin:18px 0 8px}
   .lead{margin:0;color:#D6D8E4;font-size:15px}
-  .badge{display:inline-block;background:rgba(86,127,232,.18);color:#BFCDF7;border:1px solid rgba(86,127,232,.5);
+  .badge{display:inline-block;background:rgba(108,139,255,.18);color:#BFCDF7;border:1px solid rgba(108,139,255,.5);
     font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:10px}
   h2{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
-  .card b{display:block;margin-bottom:2px}
   .muted{color:var(--muted);font-size:14px}
-  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
-  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-  th{background:#FAFBFE;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
-  tr:last-child td{border-bottom:0}
-  .idei{display:grid;gap:10px}
-  .idea{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px}
-  .idea b{display:block;margin-bottom:3px}
   .slides{display:grid;gap:14px}
-  .slide{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .slide{background:#15141A;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
   .slide img{display:block;width:100%;height:auto}
-  .slide .cap{font-size:12px;color:var(--muted);padding:8px 12px;letter-spacing:.04em;text-transform:uppercase}
+  .slide .cap{font-size:12px;color:var(--muted);padding:8px 12px;letter-spacing:.04em;text-transform:uppercase;background:#fff}
+
+  /* опрос */
+  .poll{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+  .poll-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .poll-head .ava{width:38px;height:38px;flex:0 0 38px;font-size:16px}
+  .poll-head b{display:block;font-size:14px;line-height:1.2}
+  .poll-head span{font-size:12px;color:var(--muted)}
+  .poll-q{font-weight:700;font-size:17px;margin:6px 0 12px}
+  .opt{position:relative;border-radius:10px;padding:11px 12px;margin-bottom:8px;overflow:hidden;
+    display:flex;justify-content:space-between;gap:10px;font-size:15px;background:#F2F3F7}
+  .opt .fill{position:absolute;left:0;top:0;bottom:0;background:#E1E8FB;border-radius:10px}
+  .opt.win .fill{background:#D4E0FB}
+  .opt span,.opt b{position:relative}
+  .poll-meta{font-size:13px;color:var(--muted);margin:8px 0 12px}
+  .poll-btn{display:block;width:100%;text-align:center;background:#EDEFF4;color:#4A4A55;font-weight:600;
+    border:0;border-radius:10px;padding:11px;font-size:15px}
+
+  /* клип */
+  .clipwrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .clip{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:18px;color:#fff;position:relative;overflow:hidden;
+    background:radial-gradient(600px 500px at 80% 0%, rgba(108,139,255,.45), transparent 60%),
+      linear-gradient(160deg,#1B1A22 0%,#23222B 46%,#2E3552 100%);
+    padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+  .clip .cb{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C9D3FF;font-weight:700}
+  .clip h3{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:10px 0 6px}
+  .clip p{font-size:14px;color:#D6D8E4;margin:0}
+  .play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid #fff;
+    display:flex;align-items:center;justify-content:center;font-size:24px;margin:24px auto}
+  .clip .cf{display:flex;justify-content:space-between;font-size:11px;color:#B9C0D4;letter-spacing:.08em;text-transform:uppercase}
+  .clip-side{flex:1;min-width:220px}
+  .clip-side li{margin-bottom:8px}
+
   ul.clean{margin:0;padding-left:0;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
   ul.clean li{padding:12px 14px;border-bottom:1px solid var(--line)}
   ul.clean li:last-child{border-bottom:0}
   .cta{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;
     font-weight:700;padding:16px;border-radius:14px;margin-top:18px;font-size:17px}
-  .cta:active{opacity:.85}
   .note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
   footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
   @media (min-width:520px){
-    h1{font-size:30px}
+    h1{font-size:31px}
     .slides{grid-template-columns:repeat(3,1fr)}
     .slide .cap{text-align:center}
   }
@@ -68,24 +90,22 @@
       </div>
     </div>
     <span class="badge">Демо под ваш проект</span>
-    <h1>Посмотрите, как можно вести контент</h1>
+    <h1>Три материала, которые я сделаю</h1>
     <p class="lead" id="lead"></p>
   </div>
 </header>
 
 <div class="wrap">
-  <h2>План на неделю</h2>
-  <table id="plan"></table>
+  <h2>Карусель: три мифа о продукте</h2>
+  <div class="slides" id="slides"></div>
 
-  <h2>Три идеи</h2>
-  <div class="idei" id="idei"></div>
+  <h2>Опрос: что важнее</h2>
+  <div class="poll" id="poll"></div>
 
-  <div id="slides-wrap">
-    <h2>Как будут выглядеть карточки</h2>
-    <div class="slides" id="slides"></div>
-  </div>
+  <h2>Клип: как это работает</h2>
+  <div class="clipwrap" id="clipwrap"></div>
 
-  <h2>Что предлагаю на месяц</h2>
+  <h2>Что ещё войдёт в месяц</h2>
   <ul class="clean" id="mesyac"></ul>
 
   <a class="cta" id="cta" href="#" target="_blank" rel="noopener">Написать в Kwork</a>
@@ -102,32 +122,31 @@ const DATA = {
   nisha: "финтех",
   url: "https://kwork.ru/projects/3277224/view",
   avatar: "",
-  lead: "Мини-план на неделю и три идеи постов под ваш проект. Это черновик: покажу подход, а дальше подстрою под ваш стиль и задачи.",
+  lead: "Не план на словах, а готовые образцы: карусель, опрос и обложка клипа. Посмотрите, как это выглядит, и скажите, что подправить.",
   cena: "25 000 ₽ за месяц",
   srok: "Старт в течение двух дней",
-  plan: [
-    { d: "Пн", t: "«3 мифа о продукте»", f: "Карточка, 3 слайда" },
-    { d: "Ср", t: "«Что важнее: кэшбэк или низкий процент?»", f: "Опрос" },
-    { d: "Чт", t: "«Как это работает за 30 секунд»", f: "Клип" },
-    { d: "Сб", t: "«История клиента» – после согласования", f: "Пост" },
-    { d: "Вс", t: "«5 материалов о финансах»", f: "Подборка" }
+  slides: [
+    { src: "assets/slides/01.png", cap: "Слайд 1 · обложка" },
+    { src: "assets/slides/02.png", cap: "Слайд 2 · мифы 1–2" },
+    { src: "assets/slides/03.png", cap: "Слайд 3 · миф 3 и действие" }
   ],
-  idei: [
-    { t: "Разбор мифа недели", x: "Один миф о финансах и спокойный разбор простыми словами." },
-    { t: "«Финансовый детектор»", x: "Серия карточек-чек-листов: где теряешь деньги и какие привычки съедают бюджет." },
-    { t: "Вопрос из комментариев", x: "Берём реальный вопрос подписчика и отвечаем постом." }
-  ],
+  poll: {
+    q: "Что важнее: кэшбэк или низкий процент?",
+    a: "Кэшбэк", pa: 62,
+    b: "Низкий процент", pb: 38,
+    votes: "1 248", days: "3 дня"
+  },
+  clip: {
+    title: "Как это работает за 30 секунд",
+    sub: "Без терминов. По шагам.",
+    dur: "0:30"
+  },
   mesyac: [
     "Контент-план на 4 недели: рубрики, темы, форматы.",
     "Три рубрики: польза, разбор мифов, вовлечение.",
-    "Одна механика вовлечения – опрос или квиз.",
+    "Ещё 2 карусели, 4 опроса и 4 клипа.",
     "Адаптация под ваши площадки.",
     "Метрики: что считаем и как проверяем, без обещаний охватов."
-  ],
-  slides: [
-    { src: "assets/slides/01.png", cap: "Обложка" },
-    { src: "assets/slides/02.png", cap: "План" },
-    { src: "assets/slides/03.png", cap: "Идеи" }
   ],
   note: "Это демо, не опубликовано. Цена и срок – предложение, не счёт."
 };
@@ -146,18 +165,31 @@ if (DATA.avatar) {
   $('ava').textContent = (DATA.nick || '?').slice(0, 1).toUpperCase();
 }
 
-$('plan').innerHTML = '<tr><th>День</th><th>Тема</th><th>Формат</th></tr>' +
-  DATA.plan.map(p => '<tr><td><b>' + esc(p.d) + '</b></td><td>' + esc(p.t) + '</td><td class="muted">' + esc(p.f) + '</td></tr>').join('');
+$('slides').innerHTML = (DATA.slides || []).map(s =>
+  '<figure class="slide"><img src="' + esc(s.src) + '" alt="' + esc(s.cap) + '"><div class="cap">' + esc(s.cap) + '</div></figure>'
+).join('');
 
-$('idei').innerHTML = DATA.idei.map(i => '<div class="idea"><b>' + esc(i.t) + '</b><span class="muted">' + esc(i.x) + '</span></div>').join('');
+const p = DATA.poll || {};
+$('poll').innerHTML =
+  '<div class="poll-head"><div class="ava">' + esc((DATA.nick || '?').slice(0, 1).toUpperCase()) + '</div>' +
+  '<div><b>' + esc(DATA.nick || '') + '</b><span>опубликовано сейчас</span></div></div>' +
+  '<div class="poll-q">' + esc(p.q || '') + '</div>' +
+  '<div class="opt win"><span class="fill" style="width:' + (p.pa || 0) + '%"></span><span>' + esc(p.a || '') + '</span><b>' + (p.pa || 0) + '%</b></div>' +
+  '<div class="opt"><span class="fill" style="width:' + (p.pb || 0) + '%"></span><span>' + esc(p.b || '') + '</span><b>' + (p.pb || 0) + '%</b></div>' +
+  '<div class="poll-meta">' + esc(p.votes || '') + ' голосов · ' + esc(p.days || '') + '</div>' +
+  '<button class="poll-btn" type="button">Проголосовать</button>';
 
-if (DATA.slides && DATA.slides.length) {
-  $('slides').innerHTML = DATA.slides.map(s =>
-    '<figure class="slide"><img src="' + esc(s.src) + '" alt="Карточка: ' + esc(s.cap) + '"><div class="cap">' + esc(s.cap) + '</div></figure>'
-  ).join('');
-} else {
-  $('slides-wrap').style.display = 'none';
-}
+const c = DATA.clip || {};
+$('clipwrap').innerHTML =
+  '<div class="clip"><div class="cb">Клип · ' + esc(c.dur || '') + '</div>' +
+  '<div><h3>' + esc(c.title || '') + '</h3><p>' + esc(c.sub || '') + '</p></div>' +
+  '<div class="play">▶</div>' +
+  '<div class="cf"><span>9:16</span><span>0:30</span></div></div>' +
+  '<div class="clip-side"><p class="muted" style="margin:0 0 8px">Что будет в ролике:</p><ul class="clean">' +
+  '<li>Кадр 1 – вопрос, который все задают.</li>' +
+  '<li>Кадр 2 – три шага на экране.</li>' +
+  '<li>Кадр 3 – «напишите, покажу на вашем примере».</li>' +
+  '</ul></div>';
 
 $('mesyac').innerHTML = DATA.mesyac.map(m => '<li>' + esc(m) + '</li>').join('');
 $('cta').href = DATA.url || '#';
